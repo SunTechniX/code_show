@@ -1,23 +1,14 @@
-method Line(Sym: String, n: Number): String
-    var line = ""
-    for i = 1 to n
-        line += Sym
-    ;
-    return line
-;
+from tkinter import *
 
-method Logo(Sym: String, a: Number, b: Number)
-    var line = Line(Sym, a)
-    Console.Write(line)
-    var probel = Line(" ", a - 2)
-    for k = 1 to b - 2
-        Console.Write(Sym + probel + Sym)
-    ;
-    Console.Write(line)
-;
+win = Tk()
+win.title("Моя графическая программа")
+can = Canvas(win, width=800, height=400, bg="RED")
 
-method Script()
-    Logo("*", 7, 5)
-    Logo("#", 5, 4)
-    Logo("+", 3, 5)
-;
+can.create_rectangle(10, 40, 600, 300, outline="green", fill="yellow", width=4)
+kw, kh = 200, 200
+can.create_oval(10, 40, 10 + kw, 40 + kh, width=4)
+can.create_line(10, 40, 600, 300, width=4)
+can.create_polygon(10, 10, 500, 50, 350, 280, outline="orange", width=4)
+
+can.pack(expand=True, fill=BOTH)
+win.mainloop()
