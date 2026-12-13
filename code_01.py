@@ -13,25 +13,30 @@ class Car:
                                   fill="lightgray")
         self.k2 = can.create_oval(x + 250, y + 80 - d, x + 250 + d, y + 80,
                                   fill="lightgray")
+        self.fara = can.create_rectangle(x + 330, y + 10, x + 350,
+                                         y + 60 - d // 2, fill="yellow")
 
     def move(self, dx):
         can.move(self.p1, dx, 0)
         can.move(self.p2, dx, 0)
         can.move(self.k1, dx, 0)
         can.move(self.k2, dx, 0)
+        can.move(self.fara, dx, 0)
 
 
 def mover():
     car1.move(2)
+    car2.move(1)
     win.after(speed, mover)
 
 
 win = Tk()
 win.title("Моя графическая программа")
-can = Canvas(win, width=700, height=350, bg="lightcyan")
+can = Canvas(win, width=700, height=550, bg="lightcyan")
 speed = 100
 y = 100
-car1 = Car(50, 100, 50)
+car1 = Car(50, y, 50)
+car2 = Car(50, y + 150, 50)
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
 mover()
