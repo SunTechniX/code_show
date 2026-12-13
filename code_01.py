@@ -17,10 +17,10 @@ class Car:
 
 def mover():
     dx = 2
-    can.move(p1, dx, 0)
-    can.move(p2, dx, 0)
-    can.move(k1, dx, 0)
-    can.move(k2, dx, 0)
+    can.move(car1.p1, dx, 0)
+    can.move(car1.p2, dx, 0)
+    can.move(car1.k1, dx, 0)
+    can.move(car1.k2, dx, 0)
     win.after(speed, mover)
 
 
@@ -28,7 +28,7 @@ win = Tk()
 win.title("Моя графическая программа")
 can = Canvas(win, width=700, height=350, bg="lightcyan")
 speed = 100
-
+car1 = Car()
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
 mover()
