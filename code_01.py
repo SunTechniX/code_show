@@ -3,7 +3,7 @@ from tkinter import *
 
 class Car:
 
-    def __init__():
+    def __init__(self):
         x, y, d = 50, 100, 50
         p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
                                 (x + 200, y - 50), (x + 280, y),
