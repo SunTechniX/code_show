@@ -1,25 +1,35 @@
-метод СортПузырь(Мас: Массив<Число>)
-    пер Р = Мас.Граница()
-    пер Было: Булево
-    для и2 = 0 по Р
-        Было = Ложь
-        для и1 = 0 по Р - и2 - 1
-            если Мас[и1] > Мас[и1 + 1]
-                пер Врем = Мас[и1]
-                Мас[и1] = Мас[и1 + 1]
-                Мас[и1 + 1] = Врем
-                Было = Истина
-            ;
-        ;
-        если Было == Ложь
-            прервать
-        ;
-    ;
-;
+from tkinter import *
 
-метод Скрипт()
-    пер Мас = [5, 2, 9, 8, 4, 1]  // [1, 2, 3, 5, 4, 8, 9] //
-    Консоль.Записать(Мас)
-    СортПузырь(Мас)
-    Консоль.Записать(Мас)
-;
+
+class Car:
+
+    def __init__():
+        x, y, d = 50, 100, 50
+        p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
+                                (x + 200, y - 50), (x + 280, y),
+                                fill="lightblue")
+        p2 = can.create_rectangle(x, y, x + 350, y + 80 - d // 2, fill="blue")
+        k1 = can.create_oval(x + 50, y + 80 - d, x + 50 + d, y + 80,
+                             fill="lightgray")
+        k2 = can.create_oval(x + 250, y + 80 - d, x + 250 + d, y + 80,
+                             fill="lightgray")
+
+
+def mover():
+    dx = 2
+    can.move(p1, dx, 0)
+    can.move(p2, dx, 0)
+    can.move(k1, dx, 0)
+    can.move(k2, dx, 0)
+    win.after(speed, mover)
+
+
+win = Tk()
+win.title("Моя графическая программа")
+can = Canvas(win, width=700, height=350, bg="lightcyan")
+speed = 100
+
+can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
+can.pack(expand=True, fill=BOTH)
+mover()
+win.mainloop()
