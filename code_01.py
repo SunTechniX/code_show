@@ -1,26 +1,45 @@
-#совместимость 10.0
-метод БинПоиск(Мас: Массив<Число>, Ищем: Число,
-               ГрЛево: Число, ГрПраво: Число): Число
-    пер Центр = ((ГрЛево + ГрПраво) / 2).ЦелаяЧасть()
-    Консоль.Записать("%ГрЛево | %Центр | %ГрПраво")
-    если Мас[Центр] == Ищем
-        возврат Центр
-    иначе если Мас[Центр] < Ищем
-        ГрЛево = Центр + 1
-        пер результат = БинПоиск(Мас, Ищем, ГрЛево, ГрПраво)
-        возврат результат
-    иначе
-        ГрПраво = Центр - 1
-        пер результат = БинПоиск(Мас, Ищем, ГрЛево, ГрПраво)
-        возврат результат
-    ;
-;
+from tkinter import *
 
-метод Скрипт()
-    пер Мас = [1, 4, 7, 9, 12, 17, 21, 25, 27]
-    пер Ищем = 9
-    пер ГрЛево = 0
-    пер ГрПраво = Мас.Граница()
-    пер результат = БинПоиск(Мас, Ищем, ГрЛево, ГрПраво)
-    Консоль.Записать("%результат -> ${Мас[результат]}")
-;
+
+class Car:
+
+    def __init__(self, x, y, d, color="blue"):
+        self.p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
+                                     (x + 200, y - 50), (x + 280, y),
+                                     fill="lightblue")
+        self.p2 = can.create_rectangle(x, y, x + 350, y + 80 - d // 2,
+                                       fill=color)
+        self.k1 = can.create_oval(x + 50, y + 80 - d, x + 50 + d, y + 80,
+                                  fill="lightgray")
+        self.k2 = can.create_oval(x + 250, y + 80 - d, x + 250 + d, y + 80,
+                                  fill="lightgray")
+        self.fara = can.create_rectangle(x + 330, y + 10, x + 350,
+                                         y + 60 - d // 2, fill="yellow")
+
+    def move(self, dx):
+        can.move(self.p1, dx, 0)
+        can.move(self.p2, dx, 0)
+        can.move(self.k1, dx, 0)
+        can.move(self.k2, dx, 0)
+        can.move(self.fara, dx, 0)
+
+
+def mover():
+    car1.move(2)
+    car2.move(1)
+    car3.move(3)
+    win.after(speed, mover)
+
+
+win = Tk()
+win.title("Моя графическая программа")
+can = Canvas(win, width=700, height=550, bg="lightcyan")
+speed = 100
+y = 100
+car1 = Car(50, y, 50, color="red")
+car2 = Car(50, y + 150, 50, color="green")
+car3 = Car(50, y + 350, 50)
+can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
+can.pack(expand=True, fill=BOTH)
+mover()
+win.mainloop()
