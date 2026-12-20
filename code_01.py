@@ -3,7 +3,8 @@ from tkinter import *
 
 class Car:
 
-    def __init__(self, x, y, d, color="blue"):
+    def __init__(self, x, y, d, dx, color="blue"):
+        self.dx = dx
         self.p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
                                      (x + 200, y - 50), (x + 280, y),
                                      fill="lightblue")
@@ -23,23 +24,18 @@ class Car:
         can.move(self.k2, dx, 0)
         can.move(self.fara, dx, 0)
 
-
-def mover1():
-    car1.move(2)
-    win.after(speed, mover1)
-
-
-def mover2():
-    car2.move(1)
-    car3.move(3)
-    win.after(speed, mover2)
+    def mover(self):
+        self.move(self.dx)
+        win.after(speed, self.mover)
 
 
 def keyp(event):
     if event.keycode == 65:  # A
-        mover1()
+        car1.mover()
     if event.keycode == 83:  # S
-        mover2()
+        car2.mover()
+    if event.keycode == 68:  # D
+        car3.mover()
 
 
 win = Tk()
@@ -47,9 +43,9 @@ win.title("Моя графическая программа")
 can = Canvas(win, width=700, height=550, bg="lightcyan")
 speed = 100
 y = 100
-car1 = Car(50, y, 50, color="red")
-car2 = Car(50, y + 150, 50, color="green")
-car3 = Car(50, y + 350, 50)
+car1 = Car(50, y, 50, 2, color="red")
+car2 = Car(50, y + 150, 50, 1, color="green")
+car3 = Car(50, y + 350, 50, 3)
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
 win.bind("<Key>", keyp)
