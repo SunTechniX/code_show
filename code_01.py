@@ -24,11 +24,22 @@ class Car:
         can.move(self.fara, dx, 0)
 
 
-def mover():
+def mover1():
     car1.move(2)
+    win.after(speed, mover1)
+
+
+def mover2():
     car2.move(1)
     car3.move(3)
-    win.after(speed, mover)
+    win.after(speed, mover2)
+
+
+def keyp(event):
+    if event.keycode == 65:  # A
+        mover1()
+    if event.keycode == 83:  # S
+        mover2()
 
 
 win = Tk()
@@ -41,5 +52,5 @@ car2 = Car(50, y + 150, 50, color="green")
 car3 = Car(50, y + 350, 50)
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
-mover()
+win.bind("<Key>", keyp)
 win.mainloop()
