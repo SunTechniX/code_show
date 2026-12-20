@@ -1,52 +1,55 @@
-from tkinter import *
+#совместимость 10.0
+метод СИМ(Чи: Число): Строка
+    знч ALFA = "ABCDEFGHI"
+    пер НС = "" + Чи
+    если Чи >= 10
+        НС = ALFA[Чи - 10]
+    ;
+    возврат НС
+;
 
+метод ЧИС(СТ: Строка): Число
+    знч ALFA = "ABCDEFGHI"
+    пер Чи = 0
+    если ALFA.Содержит(СТ)
+        пер инд = ALFA.Найти(СТ)
+        Чи = инд + 10
+    иначе
+        Чи = новый Число(СТ)
+    ;
+    возврат Чи
+;
 
-class Car:
+метод СС(Н: Число, СЦ: Число = 2): Строка
 
-    def __init__(self, x, y, d, dx, color="blue"):
-        self.dx = dx
-        self.p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
-                                     (x + 200, y - 50), (x + 280, y),
-                                     fill="lightblue")
-        self.p2 = can.create_rectangle(x, y, x + 350, y + 80 - d // 2,
-                                       fill=color)
-        self.k1 = can.create_oval(x + 50, y + 80 - d, x + 50 + d, y + 80,
-                                  fill="lightgray")
-        self.k2 = can.create_oval(x + 250, y + 80 - d, x + 250 + d, y + 80,
-                                  fill="lightgray")
-        self.fara = can.create_rectangle(x + 330, y + 10, x + 350,
-                                         y + 60 - d // 2, fill="yellow")
+    пер Ц = 0
+    пер О = 0
+    пер ОС = ""
+    пер СТ= ""
 
-    def move(self, dx):
-        can.move(self.p1, dx, 0)
-        can.move(self.p2, dx, 0)
-        can.move(self.k1, dx, 0)
-        can.move(self.k2, dx, 0)
-        can.move(self.fara, dx, 0)
+    пока Н > 0
+        Ц = (Н / СЦ).ЦелаяЧасть()
+        О = Н - Ц * СЦ
+        ОС = СИМ(О)
+        СТ = ОС + СТ
+        Н = Ц
+    ;
+    возврат СТ
+;
 
-    def mover(self):
-        self.move(self.dx)
-        win.after(speed, self.mover)
+метод ССоб(СТ: Строка): Число
+    пер Н = 0
+    пер М = СТ.Разделить("")
+    М.Перевернуть(0)
+    пер сч = 0
+    для бу из М
 
+        сч += 1
+    ;
+    возврат Н
+;
 
-def keyp(event):
-    if event.keycode == 65:  # A
-        car1.mover()
-    if event.keycode == 83:  # S
-        car2.mover()
-    if event.keycode == 68:  # D
-        car3.mover()
-
-
-win = Tk()
-win.title("Моя графическая программа")
-can = Canvas(win, width=700, height=550, bg="lightcyan")
-speed = 100
-y = 100
-car1 = Car(50, y, 50, 2, color="red")
-car2 = Car(50, y + 150, 50, 1, color="green")
-car3 = Car(50, y + 350, 50, 3)
-can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
-can.pack(expand=True, fill=BOTH)
-win.bind("<Key>", keyp)
-win.mainloop()
+метод Скрипт()
+    Консоль.Записать(СС(1023, 16))
+    ССоб("ABCDE")
+;
