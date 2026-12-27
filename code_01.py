@@ -26,16 +26,27 @@ class Car:
 
     def mover(self):
         self.move(self.dx)
-        win.after(speed, self.mover)
+        self.move_id = win.after(speed, self.mover)
+
+    def stopper(self):
+        win.after_cancel(self.move_id)
+        self.move_id = None
 
 
 def keyp(event):
     if event.keycode == 65:  # A
         car1.mover()
-    if event.keycode == 83:  # S
-        car2.mover()
     if event.keycode == 68:  # D
         car3.mover()
+
+
+def key_press(event):
+    if event.keycode == 83:  # S
+        car2.mover()
+
+
+def key_release(event):
+    car2.
 
 
 win = Tk()
@@ -49,4 +60,6 @@ car3 = Car(50, y + 350, 50, 3)
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
 win.bind("<Key>", keyp)
+win.bind("<KeyPress>", key_press)
+win.bind("<KeyRelease>", key_release)
 win.mainloop()
