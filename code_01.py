@@ -41,14 +41,11 @@ class Car:
         self.run = False
 
 
-def keyp(event):
+def key_press(event):
     if event.keycode == 65:  # A
         car1.mover()
     if event.keycode == 68:  # D
         car3.mover()
-
-
-def key_press(event):
     if event.keycode == 83:  # S
         car2.starter()
 
@@ -64,11 +61,10 @@ can = Canvas(win, width=700, height=550, bg="lightcyan")
 speed = 100
 y = 100
 car1 = Car(50, y, 50, 2, color="red")
-car2 = Car(50, y + 150, 50, 1, color="green")
+car2 = Car(50, y + 150, 50, 4, color="green")
 car3 = Car(50, y + 350, 50, 3)
 can.create_rectangle(0, y + 80, 500, y + 80 + 10, fill="darkgray")
 can.pack(expand=True, fill=BOTH)
-win.bind("<Key>", keyp)
 win.bind("<KeyPress>", key_press)
 win.bind("<KeyRelease>", key_release)
 win.mainloop()
