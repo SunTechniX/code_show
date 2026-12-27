@@ -4,6 +4,7 @@ from tkinter import *
 class Car:
 
     def __init__(self, x, y, d, dx, color="blue"):
+        self.run = False
         self.dx = dx
         self.p1 = can.create_polygon((x + 50, y), (x + 100, y - 50),
                                      (x + 200, y - 50), (x + 280, y),
@@ -24,13 +25,20 @@ class Car:
         can.move(self.k2, dx, 0)
         can.move(self.fara, dx, 0)
 
+    def starter(self):
+        if not self.run:
+            self.run = True
+            self.mover()
+
     def mover(self):
         self.move(self.dx)
         self.move_id = win.after(speed, self.mover)
 
     def stopper(self):
-        win.after_cancel(self.move_id)
-        self.move_id = None
+        if self.run and self.move_id is not None:
+            win.after_cancel(self.move_id)
+            self.move_id = None
+        self.run = False
 
 
 def keyp(event):
@@ -42,11 +50,12 @@ def keyp(event):
 
 def key_press(event):
     if event.keycode == 83:  # S
-        car2.mover()
+        car2.starter()
 
 
 def key_release(event):
-    car2.
+    if event.keycode == 83:
+        car2.stopper()
 
 
 win = Tk()
